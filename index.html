@@ -81,7 +81,6 @@
         }
         @keyframes livePulse { 0%,100% { box-shadow: 0 0 8px rgba(255,32,32,0.4); } 50% { box-shadow: 0 0 20px rgba(255,32,32,1); } }
         .viewer-count { font-size: 0.65rem; font-weight: 600; background: rgba(255,255,255,0.04); padding: 3px 8px; border-radius: 8px; }
-        .api-badge { font-size: 0.55rem; background: rgba(46,160,67,0.2); padding: 3px 8px; border-radius: 8px; color: var(--green); }
         .social-mini { display: flex; gap: 8px; }
         .social-mini a { color: var(--text2); font-size: 0.9rem; transition: all 0.3s; text-decoration: none; }
         .social-mini a:hover { transform: scale(1.3); }
@@ -166,26 +165,67 @@
         .goal-popup.show { transform: translateX(-50%) scale(1); }
         .goal-popup .gp-icon { font-size: 1.5rem; animation: goalBounce 0.4s infinite alternate; }
         @keyframes goalBounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
-        .sub-float {
-            position: fixed; top: 15%; right: -280px; background: var(--card);
-            border: 2px solid var(--gold); border-radius: 10px; padding: 10px 15px;
-            z-index: 150; display: flex; align-items: center; gap: 8px;
-            transition: right 0.5s cubic-bezier(0.68,-0.55,0.27,1.55); box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+
+        /* ========== USER-FRIENDLY SUBSCRIBE POPUP ========== */
+        .sub-gentle-popup {
+            position: fixed; bottom: 30px; right: 20px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 16px;
+            padding: 16px 20px; z-index: 300; max-width: 300px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5), 0 0 20px rgba(255,0,0,0.2);
+            backdrop-filter: blur(15px); transition: all 0.5s cubic-bezier(0.175,0.885,0.32,1.275);
+            transform: translateX(400px); opacity: 0;
+            display: flex; flex-direction: column; gap: 12px;
         }
-        .sub-float.show { right: 10px; }
-        .sub-float .sf-icon { font-size: 1.3rem; animation: floatBounce 0.4s infinite alternate; }
-        @keyframes floatBounce { from { transform: translateY(0); } to { transform: translateY(-5px); } }
-        .sub-float .sf-name { font-weight: 700; color: var(--gold); font-size: 0.7rem; }
-        .sub-float .sf-msg { font-size: 0.6rem; color: var(--text2); }
+        .sub-gentle-popup.show { transform: translateX(0); opacity: 1; }
+        .sub-gentle-popup .popup-close {
+            position: absolute; top: 8px; right: 12px;
+            background: rgba(255,255,255,0.1); border: none; color: var(--text2);
+            width: 24px; height: 24px; border-radius: 50%; cursor: pointer;
+            font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        .sub-gentle-popup .popup-close:hover { background: rgba(255,255,255,0.2); color: #fff; }
+        .sub-gentle-popup .popup-header { display: flex; align-items: center; gap: 10px; }
+        .sub-gentle-popup .popup-icon { font-size: 2rem; animation: gentleBounce 1s infinite; }
+        @keyframes gentleBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+        .sub-gentle-popup .popup-title { font-weight: 700; color: #fff; font-size: 0.85rem; }
+        .sub-gentle-popup .popup-text { font-size: 0.7rem; color: var(--text2); line-height: 1.4; }
+        .sub-gentle-popup .popup-buttons { display: flex; gap: 8px; }
+        .sub-gentle-popup .btn-subscribe {
+            background: #ff0000; color: #fff; border: none; padding: 8px 18px;
+            border-radius: 20px; font-weight: 700; font-size: 0.7rem; cursor: pointer;
+            text-decoration: none; display: flex; align-items: center; gap: 5px;
+            transition: all 0.3s; flex: 1; justify-content: center;
+        }
+        .sub-gentle-popup .btn-subscribe:hover { background: #cc0000; transform: scale(1.03); }
+        .sub-gentle-popup .btn-later {
+            background: rgba(255,255,255,0.1); color: var(--text2); border: none;
+            padding: 8px 15px; border-radius: 20px; font-size: 0.65rem; cursor: pointer;
+            transition: all 0.3s;
+        }
+        .sub-gentle-popup .btn-later:hover { background: rgba(255,255,255,0.2); color: #fff; }
+
+        /* SMALL REMINDER DOT */
+        .reminder-dot {
+            position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px;
+            background: #ff0000; border-radius: 50%; z-index: 250; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 20px rgba(255,0,0,0.4); transition: all 0.3s;
+            animation: dotPulse 2s infinite; text-decoration: none;
+        }
+        .reminder-dot:hover { transform: scale(1.1); box-shadow: 0 10px 30px rgba(255,0,0,0.6); }
+        .reminder-dot.hidden { transform: scale(0); opacity: 0; pointer-events: none; }
+        @keyframes dotPulse { 0%,100% { box-shadow: 0 5px 20px rgba(255,0,0,0.4); } 50% { box-shadow: 0 5px 40px rgba(255,0,0,0.8); } }
+        .reminder-dot i { color: #fff; font-size: 1.2rem; animation: heartBeat 0.8s infinite; }
+        @keyframes heartBeat { 0%,100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } }
+
         @media (max-width: 800px) {
             .main-container { flex-direction: column; }
             .score-panel { border-right: none; border-bottom: 1px solid rgba(46,160,67,0.2); flex: none; }
             .match-cards { grid-template-columns: 1fr 1fr; }
             .services-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-        @media (max-width: 450px) {
-            .match-cards { grid-template-columns: 1fr; }
-            .services-grid { grid-template-columns: 1fr 1fr; }
+            .sub-gentle-popup { max-width: 250px; right: 10px; bottom: 20px; }
         }
     </style>
 </head>
@@ -201,8 +241,10 @@
     <div class="top-bar">
         <div class="logo"><span class="ball-icon">⚽</span> LIVE<span>SCORES</span></div>
         <div class="live-tag">🔴 LIVE</div>
-        
+        <div class="viewer-count"><i class="fas fa-eye"></i> <span id="viewerCount">1.2K</span></div>
         <div class="social-mini">
+            <a href="https://wa.me/919588549852" target="_blank" class="wa"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://instagram.com/aivonmarketingagency" target="_blank" class="ig"><i class="fab fa-instagram"></i></a>
         </div>
     </div>
 
@@ -225,45 +267,115 @@
         <div class="services-panel">
             <div class="section-title">🛠️ MY SERVICES</div>
             <div class="services-grid">
-                <a href="https://wa.me/YOURNUMBER" target="_blank" class="service-item"><i class="fab fa-meta"></i><span class="si-name">Meta Ads</span><span class="si-desc">FB/Insta</span></a>
-                <a href="https://wa.me/YOURNUMBER" target="_blank" class="service-item"><i class="fab fa-google"></i><span class="si-name">Google Ads</span><span class="si-desc">PPC/Search</span></a>
-                <a href="https://wa.me/YOURNUMBER" target="_blank" class="service-item"><i class="fas fa-search"></i><span class="si-name">SEO</span><span class="si-desc">Rankings</span></a>
-                <a href="https://wa.me/YOURNUMBER" target="_blank" class="service-item"><i class="fas fa-paint-brush"></i><span class="si-name">Web Design</span><span class="si-desc">UI/UX</span></a>
-                <a href="https://wa.me/YOURNUMBER" target="_blank" class="service-item"><i class="fas fa-code"></i><span class="si-name">Web Dev</span><span class="si-desc">Full-Stack</span></a>
-                <a href="https://wa.me/YOURNUMBER" target="_blank" class="service-item"><i class="fas fa-chart-line"></i><span class="si-name">Digital Mktg</span><span class="si-desc">Strategy</span></a>
+                <a href="https://wa.me/919588549852" target="_blank" class="service-item"><i class="fab fa-meta"></i><span class="si-name">Meta Ads</span><span class="si-desc">FB/Insta</span></a>
+                <a href="https://wa.me/919588549852" target="_blank" class="service-item"><i class="fab fa-google"></i><span class="si-name">Google Ads</span><span class="si-desc">PPC/Search</span></a>
+                <a href="https://wa.me/919588549852" target="_blank" class="service-item"><i class="fas fa-search"></i><span class="si-name">SEO</span><span class="si-desc">Rankings</span></a>
+                <a href="https://wa.me/919588549852" target="_blank" class="service-item"><i class="fas fa-paint-brush"></i><span class="si-name">Web Design</span><span class="si-desc">UI/UX</span></a>
+                <a href="https://wa.me/919588549852" target="_blank" class="service-item"><i class="fas fa-code"></i><span class="si-name">Web Dev</span><span class="si-desc">Full-Stack</span></a>
+                <a href="https://wa.me/919588549852" target="_blank" class="service-item"><i class="fas fa-chart-line"></i><span class="si-name">Digital Mktg</span><span class="si-desc">Strategy</span></a>
             </div>
             <div class="section-title">🔔 SUBSCRIBE & CONTACT</div>
             <div class="action-row">
                 <a href="https://youtube.com/@YOURCHANNEL?sub_confirmation=1" target="_blank" class="action-btn btn-sub"><i class="fas fa-heart"></i> SUBSCRIBE</a>
-                <a href="https://wa.me/YOURNUMBER" target="_blank" class="action-btn btn-wa"><i class="fab fa-whatsapp"></i> +91 9588549852</a>
-                <a href="https://instagram.com/YOURINSTAGRAM" target="_blank" class="action-btn btn-ig"><i class="fab fa-instagram"></i> @aivonmarketingagency</a>
+                <a href="https://wa.me/919588549852" target="_blank" class="action-btn btn-wa"><i class="fab fa-whatsapp"></i> +91 9588549852</a>
+                <a href="https://instagram.com/aivonmarketingagency" target="_blank" class="action-btn btn-ig"><i class="fab fa-instagram"></i> @aivonmarketingagency</a>
             </div>
-            <div class="section-title">🔔 Contact In Description</div>
         </div>
     </div>
 
+    <!-- GOAL POPUP -->
     <div class="goal-popup" id="goalPopup"><span class="gp-icon">⚽</span> <span id="goalText">GOAL!</span></div>
-    <div class="sub-float" id="subFloat">
-        <span class="sf-icon">🎉</span>
-        <div><div class="sf-name" id="sfName">FootballFan_99</div><div class="sf-msg">just subscribed!</div></div>
+
+    <!-- 🔔 USER-FRIENDLY SUBSCRIBE POPUP -->
+    <div class="sub-gentle-popup" id="subGentlePopup">
+        <button class="popup-close" onclick="closeSubPopup()">✕</button>
+        <div class="popup-header">
+            <span class="popup-icon">⚽</span>
+            <span class="popup-title">Enjoying the stream?</span>
+        </div>
+        <p class="popup-text">Subscribe for live scores, match updates & more! 🔔</p>
+        <div class="popup-buttons">
+            <a href="https://youtube.com/@YOURCHANNEL?sub_confirmation=1" target="_blank" class="btn-subscribe">
+                <i class="fas fa-heart"></i> Subscribe
+            </a>
+            <button class="btn-later" onclick="closeSubPopup()">Later</button>
+        </div>
     </div>
+
+    <!-- 🔴 SMALL REMINDER DOT -->
+    <a href="https://youtube.com/@YOURCHANNEL?sub_confirmation=1" target="_blank" class="reminder-dot hidden" id="reminderDot" title="Subscribe!">
+        <i class="fas fa-heart"></i>
+    </a>
 
     <script>
         // ============================================
         // ⚽ ESPN API - FREE UNLIMITED
-        // 🔴 ONLY LIVE MATCHES (NO SCHEDULED)
+        // 🔔 GENTLE SUBSCRIBE POPUP (CLICK TO CLOSE)
         // ============================================
 
         const $ = id => document.getElementById(id);
         let previousScores = {};
         let viewers = 1200;
+        const CHANNEL = 'YOURCHANNEL';
 
-        // Viewer counter
+        // ========== VIEWER COUNTER ==========
         setInterval(() => {
             viewers = Math.max(500, viewers + Math.floor(Math.random() * 80) - 35);
             $('viewerCount').textContent = viewers >= 1000 ? (viewers/1000).toFixed(1)+'K' : viewers;
         }, 4000);
 
+        // ============================================
+        // 🔔 USER-FRIENDLY POPUP SYSTEM
+        // ============================================
+        
+        let popupDismissed = false;
+        let popupTimer = null;
+
+        function showSubPopup() {
+            if (popupDismissed) return; // Don't show if user dismissed
+            
+            $('subGentlePopup').classList.add('show');
+            $('reminderDot').classList.add('hidden');
+            
+            // Auto-hide after 15 seconds if user doesn't interact
+            popupTimer = setTimeout(() => {
+                closeSubPopup(true);
+            }, 15000);
+        }
+
+        function closeSubPopup(autoHide = false) {
+            $('subGentlePopup').classList.remove('show');
+            clearTimeout(popupTimer);
+            
+            if (!autoHide) {
+                // User manually closed - show small reminder dot
+                popupDismissed = true;
+                $('reminderDot').classList.remove('hidden');
+                
+                // Reset after 3 minutes so popup can show again
+                setTimeout(() => {
+                    popupDismissed = false;
+                    $('reminderDot').classList.add('hidden');
+                }, 180000); // 3 minutes
+            }
+        }
+
+        // Show popup after 8 seconds
+        setTimeout(showSubPopup, 8000);
+
+        // Repeat popup every 3 minutes (if not dismissed)
+        setInterval(() => {
+            if (!popupDismissed && !$('subGentlePopup').classList.contains('show')) {
+                showSubPopup();
+            }
+        }, 180000); // Every 3 minutes
+
+        // Click on reminder dot also shows popup
+        $('reminderDot').addEventListener('click', function(e) {
+            e.preventDefault();
+            popupDismissed = false;
+            showSubPopup();
+        });
 
         // ========== ESPN LEAGUES ==========
         const LEAGUES = [
@@ -298,7 +410,6 @@
                             status: e.status?.type?.name||'',
                             minute: e.status?.displayClock||'',
                             league: lg.name,
-                            detail: e.status?.type?.detail||''
                         });
                     });
                 } catch(e){}
@@ -306,86 +417,56 @@
             return all;
         }
 
-        // ========== GOAL CHECK ==========
-        function checkGoals(matches) {
-            matches.forEach(m => {
-                const p = previousScores[m.id];
-                if (p && (m.homeScore>p.homeScore||m.awayScore>p.awayScore)) {
-                    $('goalText').textContent = `⚽ GOAL! ${m.homeTeam} ${m.homeScore}-${m.awayScore} ${m.awayTeam}`;
+        function checkGoals(m) {
+            m.forEach(x => {
+                const p = previousScores[x.id];
+                if (p && (x.homeScore>p.homeScore||x.awayScore>p.awayScore)) {
+                    $('goalText').textContent = `⚽ GOAL! ${x.homeTeam} ${x.homeScore}-${x.awayScore} ${x.awayTeam}`;
                     $('goalPopup').classList.add('show');
                     setTimeout(()=>$('goalPopup').classList.remove('show'),5000);
                 }
-                previousScores[m.id]={homeScore:m.homeScore,awayScore:m.awayScore};
+                previousScores[x.id]={homeScore:x.homeScore,awayScore:x.awayScore};
             });
         }
 
-        // ========== FLAG ==========
         function flag(n) {
-            const f={'Argentina':'🇦🇷','Brazil':'🇧🇷','England':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','France':'🇫🇷','Germany':'🇩🇪','Spain':'🇪🇸','Italy':'🇮🇹','Netherlands':'🇳🇱','Portugal':'🇵🇹','Belgium':'🇧🇪','Croatia':'🇭🇷','Uruguay':'🇺🇾','India':'🇮🇳','Japan':'🇯🇵','South Korea':'🇰🇷','USA':'🇺🇸','Mexico':'🇲🇽','Senegal':'🇸🇳','Morocco':'🇲🇦','Nigeria':'🇳🇬','Ghana':'🇬🇭','Cameroon':'🇨🇲','Egypt':'🇪🇬','Qatar':'🇶🇦','Saudi Arabia':'🇸🇦','Australia':'🇦🇺','Canada':'🇨🇦','Switzerland':'🇨🇭','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿','Haiti':'🇭🇹','Bosnia':'🇧🇦','Iran':'🇮🇷','Poland':'🇵🇱','Denmark':'🇩🇰','Sweden':'🇸🇪','Norway':'🇳🇴','Austria':'🇦🇹','Turkey':'🇹🇷','Russia':'🇷🇺','Ukraine':'🇺🇦'};
+            const f={'Argentina':'🇦🇷','Brazil':'🇧🇷','England':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','France':'🇫🇷','Germany':'🇩🇪','Spain':'🇪🇸','Italy':'🇮🇹','Netherlands':'🇳🇱','Portugal':'🇵🇹','Belgium':'🇧🇪','Croatia':'🇭🇷','Uruguay':'🇺🇾','India':'🇮🇳','Japan':'🇯🇵','South Korea':'🇰🇷','USA':'🇺🇸','Mexico':'🇲🇽','Senegal':'🇸🇳','Morocco':'🇲🇦','Nigeria':'🇳🇬','Ghana':'🇬🇭','Cameroon':'🇨🇲','Egypt':'🇪🇬','Qatar':'🇶🇦','Saudi Arabia':'🇸🇦','Australia':'🇦🇺','Canada':'🇨🇦','Switzerland':'🇨🇭','Scotland':'🏴󠁧󠁢󠁳󠁣󠁴󠁿','Haiti':'🇭🇹','Bosnia':'🇧🇦'};
             return f[n]||'🏳️';
         }
 
-        // ========== RENDER - ONLY LIVE ==========
         function renderMatches(all) {
-            const container = $('matchCards');
-
-            // 🎯 ONLY LIVE MATCHES
-            const live = all.filter(m =>
-                m.status==='STATUS_IN_PROGRESS'||m.status==='STATUS_HALFTIME'||m.status==='STATUS_END_PERIOD'
-            );
-            const scheduled = all.filter(m=>m.status==='STATUS_SCHEDULED').length;
-            const finished = all.filter(m=>m.status==='STATUS_FINAL').length;
-
-            console.log(`🔴 LIVE: ${live.length} | 📅 Scheduled: ${scheduled} | ✅ Finished: ${finished}`);
-
-            if (live.length>0) {
-                container.innerHTML = live.slice(0,4).map(m=>`
+            const c = $('matchCards');
+            const live = all.filter(m=>m.status==='STATUS_IN_PROGRESS'||m.status==='STATUS_HALFTIME');
+            const sched = all.filter(m=>m.status==='STATUS_SCHEDULED').length;
+            if(live.length>0){
+                c.innerHTML=live.slice(0,4).map(m=>`
                     <div class="match-card live">
                         <div class="mc-team"><span class="mc-flag">${flag(m.homeTeam)}</span><span class="mc-name">${m.homeTeam.substring(0,10)}</span></div>
                         <div class="mc-score-box"><div class="mc-league">${m.league}</div><div class="mc-score">${m.homeScore}:${m.awayScore}</div><div class="mc-minute">🔴 ${m.minute}'</div></div>
                         <div class="mc-team"><span class="mc-flag">${flag(m.awayTeam)}</span><span class="mc-name">${m.awayTeam.substring(0,10)}</span></div>
-                    </div>
-                `).join('');
-            } else {
-                container.innerHTML = `
-                    <div class="no-match-placeholder">
-                        <i class="fas fa-futbol"></i>
-                        <span>🔴 No LIVE matches right now</span>
-                        <small style="font-size:0.55rem;">📅 ${scheduled} matches scheduled | Auto-refresh 30s</small>
-                        <small style="font-size:0.5rem;color:var(--text2);">Live matches appear automatically</small>
-                    </div>`;
+                    </div>`).join('');
+            }else{
+                c.innerHTML=`<div class="no-match-placeholder"><i class="fas fa-futbol"></i><span>🔴 No LIVE matches</span><small>📅 ${sched} scheduled | Auto-refresh 30s</small></div>`;
             }
         }
 
-        // ========== MARQUEE ==========
-        function updateMarquee(all) {
+        function updateMarquee(all){
             const items=[];
-            all.forEach(m=>{
-                if(m.status==='STATUS_IN_PROGRESS'||m.status==='STATUS_HALFTIME'){
-                    items.push(`<span class="goal-item">🔴 LIVE: ${m.homeTeam} ${m.homeScore}-${m.awayScore} ${m.awayTeam} | ${m.league}</span>`);
-                }
-            });
-            if(items.length===0){
-                items.push('<span>📡 Waiting for live matches...</span>');
-                items.push('<span>⚽ Scores auto-update every 30s</span>');
-                items.push('<span>🛠️ DM for Web/SEO/Ads services!</span>');
-            }
+            all.forEach(m=>{if(m.status==='STATUS_IN_PROGRESS'||m.status==='STATUS_HALFTIME')items.push(`<span class="goal-item">🔴 ${m.homeTeam} ${m.homeScore}-${m.awayScore} ${m.awayTeam} | ${m.league}</span>`);});
+            if(!items.length){items.push('<span>📡 Waiting for matches...</span>');items.push('<span>🔔 Subscribe for updates!</span>');}
             $('marqueeContent').innerHTML=items.join('');
         }
 
-        // ========== MAIN ==========
         async function main(){
-            console.log('📡 Fetching ESPN...');
-            const matches=await fetchESPN();
-            console.log(`✅ Total: ${matches.length} matches`);
-            checkGoals(matches);
-            renderMatches(matches);
-            updateMarquee(matches);
+            const m=await fetchESPN();
+            checkGoals(m);renderMatches(m);updateMarquee(m);
         }
 
-        main();
-        setInterval(main,30000);
-        console.log('⚽ ESPN UNLIMITED | ONLY LIVE MATCHES | 30s REFRESH');
+        // Export for onclick
+        window.closeSubPopup = closeSubPopup;
+
+        main();setInterval(main,30000);
+        console.log('⚽ LIVE SCORES | 🔔 GENTLE SUBSCRIBE POPUP ACTIVE');
     </script>
 </body>
 </html>
